@@ -4,6 +4,7 @@ declare -A replaceFiles
 
 function replaceFilesHook()
 {
+	local -
 	set -euo pipefail
 
 	: "${sourceRoot:?specify sourceRoot to replace files relative to}"
@@ -20,11 +21,11 @@ function replaceFilesHook()
 		local dest="$NIX_BUILD_TOP/$sourceRoot/$key"
 		local replacement="$value"
 		if [[ -e "$dest" ]]; then
-			rm -f "$dest"
-			cp -f "$replacement" "$dest"
+			rm -f -- "$dest"
+			cp -rf -- "$replacement" "$dest"
 			nixInfoLog "replace-files-hook: replaced '$key'"
 		else
-			cp "$replacement" "$dest"
+			cp -r -- "$replacement" "$dest"
 			nixInfoLog "replace-files-hook: created '$key'"
 		fi
 	done

@@ -19,7 +19,9 @@ in {
 		description = "A setup hook replace entire files in patchPhase";
 		longDescription = lib.dedent ''
 			During postPatchHooks, replaces all files keyed by attributes in `replaceFiles` with their values.
-			Values are paths to a file; that file is copied over into the replacement path.
+			Values are paths to a file or directory.
+			Each file is copied over into the replacement path.
+			The contents of each directory is recursively copied into the replacement path.
 
 			Replacements are relative to $sourceRoot.
 
