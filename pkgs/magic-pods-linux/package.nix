@@ -89,6 +89,7 @@ in {
 		maintainers = with lib.maintainers; [ qyriad ];
 		license = with lib.licenses; [ gpl3Only ];
 		sourceProvenance = with lib.sourceTypes; [ fromSource ];
+		platforms = lib.platforms.linux;
 		# Qt6WebSockets is considered Not Found by CMake <6.11 ¯\_(ツ)\_/¯
 		broken = lib.versionOlder qtwebsockets.version "6.11.0";
 		mainProgram = "magicpods";
