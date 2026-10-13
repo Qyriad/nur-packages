@@ -28,6 +28,7 @@ in {
 			Arguments:
 				- replaceFiles: attrset of path | string
 				- dontReplaceFiles: if set to a non-empty value, does not add replaceFilesHook to postPatchHooks.
+				- dontMakeReplacedFilesWritable: if set to a non-empty value, does not `chmod +x` the replaced files.
 		'';
 	};
 })

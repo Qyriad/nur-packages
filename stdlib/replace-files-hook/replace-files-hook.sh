@@ -28,6 +28,10 @@ function replaceFilesHook()
 			cp -r -- "$replacement" "$dest"
 			nixInfoLog "replace-files-hook: created '$key'"
 		fi
+
+		if [[ -z "${dontMakeReplacedFilesWritable:-}" ]]; then
+			chmod --recursive +x -- "$dest"
+		fi
 	done
 }
 
