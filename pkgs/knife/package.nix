@@ -42,6 +42,7 @@ in {
 		maintainers = with lib.maintainers; [ qyriad ];
 		license = with lib.licenses; [ mit ];
 		sourceProvenance = with lib.sourceTypes; [ fromSource ];
+		broken = lib.versionOlder cargo.version "1.88.0";
 		mainProgram = "knife";
 	};
 }))
