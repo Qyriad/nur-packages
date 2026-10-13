@@ -71,12 +71,16 @@ in childExports // {
 
 		: List of elements, each to conditionally prepend. Deduplicated.
 
+		The type of `elems` is eagerly checked.
+
 		`baseList`
 
 		: List to be compared against and inserted into.
 		Duplicates *already* present in this list are preserved.
 		If all elements of `elems` are already present in `baseList`,
 		then `baseList` is returned unmodified.
+
+		The type of `baseList` is eagerly checked.
 
 		# Type
 
@@ -85,8 +89,8 @@ in childExports // {
 		```
 	*/
 	prependMissingElems =
-		elems:
-		base:
+		elems: assert lib.isList elems;
+		base: assert lib.isList base;
 	let
 		difference = lib.subtractLists base elems;
 	in lib.unique difference ++ base;
@@ -102,12 +106,16 @@ in childExports // {
 
 		: List of elements, each to conditionally append. Deduplicated.
 
+		The type of `elems` is eagerly checked.
+
 		`baseList`
 
 		: List to be compared against and inserted into.
 		Duplicates *already* preseent in this list are preserved.
 		If all elements of `elems` are already present in `baseList`,
 		then `baseList` is returned unmodified.
+
+		The type of `baseList` is eagerly checked.
 
 		# Type
 
@@ -116,8 +124,8 @@ in childExports // {
 		```
 	*/
 	appendMissingElems =
-		elems:
-		base:
+		elems: assert lib.isList elems;
+		base: assert lib.isList base;
 	let
 		difference = lib.subtractLists base elems;
 	in base ++ lib.unique difference ++ base;
