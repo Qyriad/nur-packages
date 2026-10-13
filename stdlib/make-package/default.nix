@@ -67,9 +67,8 @@
 			inherit strictDeps __structuredAttrs;
 			inherit doCheck doInstallCheck;
 
-			nativeBuildInputs = nativeBuildInputs ++ [
-				bat
-			];
+			nativeBuildInputs = nativeBuildInputs
+			|> lib.prependMissingElems [ bat ];
 
 			preHook = lib.concatNonemptyStringsSep "\n" [
 				"source ${prettyPreHook}"
@@ -81,7 +80,8 @@
 				"${postHook}"
 			];
 
-			cmakeFlags = [ "-DCMAKE_COLOR_DIAGNOSTICS=ON" ] ++ cmakeFlags;
+			cmakeFlags = cmakeFlags
+			|> lib.prependMissingElems [ "-DCMAKE_COLOR_DIAGNOSTICS=ON" ];
 			inherit cmakeBuildType mesonBuildType;
 
 			passthru = passthru // {
