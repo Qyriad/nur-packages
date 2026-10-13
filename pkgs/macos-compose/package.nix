@@ -19,15 +19,17 @@ in stdlib.makePackage stdenv (finalAttrs: let
 	self = finalAttrs.finalPackage;
 in {
 	pname = "macos-compose";
-	version = "1.2.0";
+	version = "1.2.1";
 
 	outputs = [ "out" "dist" ];
 
 	src = fetchFromGitHub {
 		owner = "Granitosaurus";
 		repo = "macos-compose";
-		tag = "${self.version}";
-		hash = "sha256-1xT3/Tj09DyDIIbhOsx/wfSKS4sGWrfjBG7U5kDgbfM=";
+		# One PR after the latest release of 1.2.1.
+		# Committed on 2025-03-12.
+		rev = "0bdd7b6cc0713103b6726834d79e2ad3f9fc7143";
+		hash = "sha256-0ToUFciwiCSt/mIxgiugzIwkNOUHPhwmVtut2+1xitw=";
 	};
 
 	nativeBuildInputs = (pythonHooks python).asList ++ [
