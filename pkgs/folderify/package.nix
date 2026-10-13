@@ -6,15 +6,14 @@
 	rustPlatform,
 	rustHooks,
 	cargo,
+	pkg-config,
+	libgit2,
 	versionCheckHook,
 }: stdlib.makePackage stdenv (finalAttrs: let
 	self = finalAttrs.finalPackage;
 in {
 	pname = "folderify";
 	version = "4.1.3";
-
-	doCheck = true;
-	doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
 	src = fetchFromGitHub {
 		owner = "lgarron";
@@ -33,6 +32,11 @@ in {
 
 	nativeBuildInputs = rustHooks.asList ++ [
 		cargo
+		pkg-config
+	];
+
+	buildInputs = [
+		libgit2
 	];
 
 	nativeInstallCheckInputs = [
