@@ -59,6 +59,69 @@ in childExports // {
 			or (throw "no known lib.optional-type function for type: ${valueType}");
 	in fn cond valueIfTrue;
 
+	/** Inserts to the start elements from list `elems` which are not present in list `base`.
+
+		Duplicate elements in `elems` are considered present after the first instance,
+		or, isomorphically, `elems` is deduplicated before insertion.
+		The order of `elems` is preserved.
+
+		# Inputs
+
+		`elems`
+
+		: List of elements, each to conditionally prepend. Deduplicated.
+
+		`baseList`
+
+		: List to be compared against and inserted into.
+		Duplicates *already* present in this list are preserved.
+		If all elements of `elems` are already present in `baseList`,
+		then `baseList` is returned unmodified.
+
+		# Type
+
+		```
+		prependMissingElems :: [a] -> [a] -> [a]
+		```
+	*/
+	prependMissingElems =
+		elems:
+		base:
+	let
+		difference = lib.subtractLists base elems;
+	in lib.unique difference ++ base;
+
+	/** Inserts to the end elements from list `elems` which are not present in list `base`.
+
+		Duplicate elements in `elems` are considered present after the first instance,
+		or, isomorphically, `elems` is deduplicated before insertion.
+
+		# Inputs
+
+		`elems`
+
+		: List of elements, each to conditionally append. Deduplicated.
+
+		`baseList`
+
+		: List to be compared against and inserted into.
+		Duplicates *already* preseent in this list are preserved.
+		If all elements of `elems` are already present in `baseList`,
+		then `baseList` is returned unmodified.
+
+		# Type
+
+		```
+		appendMissingElems :: [a] -> [a] -> [a]
+		```
+	*/
+	appendMissingElems =
+		elems:
+		base:
+	let
+		difference = lib.subtractLists base elems;
+	in base ++ lib.unique difference ++ base;
+
 	/** Same as `lib.optionalDrvAttr` but a better name. */
 	orNull = cond: valueIfTrue: if cond then valueIfTrue else null;
 
