@@ -43,6 +43,7 @@ in {
 		maintainers = with lib.maintainers; [ qyriad ];
 		license = with lib.licenses; [ mit ];
 		sourceProvenance = with lib.sourceTypes; [ fromSource ];
+		platforms = with lib.platforms; linux;
 		mainProgram = "dbus-trace";
 	};
 }))
