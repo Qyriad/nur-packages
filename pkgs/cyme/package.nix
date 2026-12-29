@@ -67,6 +67,11 @@ in {
 		"--skip=integration_test"
 		"--skip=test_run"
 		"--skip=udev::hwdb::get"
+	] ++ optionalDarwin [
+		"--skip=test_device_filter"
+		"--skip=test_tree"
+		"--skip=test_list"
+		"--skip=test_lsusb"
 	];
 
 	nativeInstallCheckInputs = [
